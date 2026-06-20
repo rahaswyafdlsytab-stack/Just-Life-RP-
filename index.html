@@ -3,432 +3,417 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Just Life RP - السيرفر الرسمي</title>
+<title>Just Life RP - سيرفر حياة واقعية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --gold: #d4af37;
-  --gold-light: #f0d060;
-  --gold-dark: #b8962e;
-  --bg-dark: #0a0a0a;
-  --bg-card: #111111;
-  --bg-card-hover: #1a1a1a;
-  --text-primary: #f5f5f5;
-  --text-secondary: #aaaaaa;
-  --border-gold: rgba(212, 175, 55, 0.3);
-  --shadow-gold: rgba(212, 175, 55, 0.15);
-  --green: #2ecc71;
-  --red: #e74c3c;
-  --blue: #3498db;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4af37;
+  --gold-light:#f0d060;
+  --gold-dark:#b8962e;
+  --bg-dark:#050505;
+  --bg-card:#0d0d0d;
+  --bg-card-hover:#161616;
+  --text-primary:#f0f0f0;
+  --text-secondary:#999;
+  --border-gold:rgba(212,175,55,0.25);
+  --shadow-gold:rgba(212,175,55,0.12);
+  --green:#2ecc71;
+  --red:#e74c3c;
+  --blue:#3498db;
+  --discord:#5865F2;
 }
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Segoe UI', 'Cairo', Tahoma, sans-serif;
-  background: var(--bg-dark);
-  color: var(--text-primary);
-  overflow-x: hidden;
-  min-height: 100vh;
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal','Cairo',sans-serif;
+  background:var(--bg-dark);
+  color:var(--text-primary);
+  overflow-x:hidden;
+  min-height:100vh;
+  direction:rtl;
+  position:relative;
 }
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--bg-dark); }
-::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:-1;
+  background:url('https://cdn.discordapp.com/attachments/1290427064239001652/1517729470621024266/ChatGPT_Image_20_2026_06_14_13_.png?ex=6a375737&is=6a3605b7&hm=a2e1bde48d5210abcf9036b43fb9a20aeb7658bfd4ce62618563ff1c38ee4f6e') center/cover no-repeat fixed;
+  filter:brightness(0.15) saturate(0.7);
+}
+body::after{
+  content:'';
+  position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(5,5,5,0.3) 0%,rgba(5,5,5,0.85) 50%,var(--bg-dark) 100%);
+}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg-dark)}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
 
-#preloader {
-  position: fixed; inset: 0; z-index: 99999;
-  background: var(--bg-dark);
-  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px;
-  transition: opacity 0.6s, visibility 0.6s;
+/* PRELOADER */
+#preloader{
+  position:fixed;inset:0;z-index:99999;
+  background:var(--bg-dark);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;
+  transition:opacity 0.5s,visibility 0.5s;
 }
-#preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-.loader-logo { font-size: 32px; font-weight: 900; color: var(--gold); letter-spacing: 2px; }
-.loader-bar { width: 200px; height: 3px; background: #222; border-radius: 2px; overflow: hidden; }
-.loader-bar::after {
-  content: '';
-  display: block;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
-  animation: loaderSlide 1s ease-in-out infinite;
-  border-radius: 2px;
+#preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-logo-img{
+  width:80px;height:80px;border-radius:16px;
+  animation:pulse 1.5s ease-in-out infinite;
 }
-@keyframes loaderSlide {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(300%); }
+@keyframes pulse{0%,100%{opacity:0.7;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.loader-bar{width:200px;height:3px;background:#1a1a1a;border-radius:2px;overflow:hidden}
+.loader-bar::after{
+  content:'';display:block;width:50%;height:100%;
+  background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark));
+  animation:loaderSlide 1s ease-in-out infinite;border-radius:2px;
 }
+@keyframes loaderSlide{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
 
-#particles-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+/* PARTICLES */
+#particles-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
 
-.sidebar-overlay {
-  position: fixed; inset: 0; z-index: 9997;
-  background: rgba(0,0,0,0.7);
-  opacity: 0; visibility: hidden;
-  transition: 0.3s;
+/* SIDEBAR */
+.sidebar-overlay{position:fixed;inset:0;z-index:9997;background:rgba(0,0,0,0.7);opacity:0;visibility:hidden;transition:0.3s}
+.sidebar-overlay.active{opacity:1;visibility:visible}
+.sidebar{
+  position:fixed;top:0;right:-320px;width:300px;height:100vh;z-index:9998;
+  background:linear-gradient(180deg,#0a0a0a,#0d0d0d 100%);
+  border-left:1px solid var(--border-gold);
+  transition:right 0.4s cubic-bezier(0.22,1,0.36,1);
+  padding:30px 24px;overflow-y:auto;
 }
-.sidebar-overlay.active { opacity: 1; visibility: visible; }
+.sidebar.active{right:0}
+.sidebar-logo-img{
+  width:56px;height:56px;border-radius:12px;display:block;
+  margin:0 auto 12px;
+}
+.sidebar-logo h2{color:var(--gold);font-size:18px;font-weight:900;text-align:center}
+.sidebar-logo p{color:var(--text-secondary);font-size:12px;text-align:center}
+.sidebar-close{
+  position:absolute;top:15px;left:15px;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  color:#fff;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:0.3s;
+}
+.sidebar-close:hover{background:var(--gold);color:#000}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px;margin-top:24px}
+.sidebar-nav a{
+  display:flex;align-items:center;gap:14px;
+  padding:11px 16px;color:var(--text-secondary);
+  text-decoration:none;border-radius:10px;
+  font-size:14px;font-weight:600;transition:0.3s;
+}
+.sidebar-nav a i{width:20px;text-align:center;color:var(--gold);font-size:15px}
+.sidebar-nav a:hover{background:rgba(212,175,55,0.08);color:var(--gold)}
 
-.sidebar {
-  position: fixed; top: 0; right: -320px;
-  width: 300px; height: 100vh; z-index: 9998;
-  background: linear-gradient(180deg, #0d0d0d, #111 100%);
-  border-left: 1px solid var(--border-gold);
-  transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  padding: 30px 20px; overflow-y: auto;
+/* TOPBAR */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  padding:10px 30px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(5,5,5,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(212,175,55,0.1);
+  transition:0.3s;
 }
-.sidebar.active { right: 0; }
-.sidebar-logo { text-align: center; margin-bottom: 30px; }
-.sidebar-logo h2 { color: var(--gold); font-size: 20px; font-weight: 900; }
-.sidebar-logo p { color: var(--text-secondary); font-size: 12px; }
-.sidebar-close {
-  position: absolute; top: 15px; left: 15px;
-  width: 36px; height: 36px; border-radius: 50%;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  color: #fff; font-size: 18px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: 0.3s;
+.topbar.scrolled{border-bottom-color:rgba(212,175,55,0.25)}
+.topbar-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.topbar-logo-img{width:38px;height:38px;border-radius:8px;flex-shrink:0}
+.topbar-logo-text{font-weight:900;font-size:16px;color:var(--text-primary);line-height:1.2}
+.topbar-logo-text small{color:var(--gold);font-size:10px;display:block;font-weight:700}
+.topbar-actions{display:flex;align-items:center;gap:8px}
+.topbar-actions a{
+  color:var(--text-secondary);text-decoration:none;
+  font-size:13px;font-weight:600;transition:0.3s;padding:6px 12px;border-radius:8px;
+  display:none;
 }
-.sidebar-close:hover { background: var(--gold); color: #000; }
-.sidebar-nav { display: flex; flex-direction: column; gap: 6px; }
-.sidebar-nav a {
-  display: flex; align-items: center; gap: 14px;
-  padding: 12px 16px; color: var(--text-secondary);
-  text-decoration: none; border-radius: 10px;
-  font-size: 14px; font-weight: 600; transition: 0.3s;
+@media(min-width:768px){
+  .topbar-actions a{display:inline-block}
+  .topbar-actions a:hover{background:rgba(212,175,55,0.08);color:var(--gold)}
 }
-.sidebar-nav a i { width: 22px; text-align: center; color: var(--gold); font-size: 16px; }
-.sidebar-nav a:hover { background: rgba(212,175,55,0.1); color: var(--gold); }
+.menu-btn{
+  width:38px;height:38px;
+  border:1px solid var(--border-gold);border-radius:10px;
+  background:transparent;color:var(--gold);font-size:18px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:0.3s;
+}
+.menu-btn:hover{background:rgba(212,175,55,0.1)}
 
-.topbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
-  padding: 12px 30px;
-  display: flex; align-items: center; justify-content: space-between;
-  background: rgba(10,10,10,0.85);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(212,175,55,0.15);
-  transition: 0.3s;
+/* HERO */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:120px 20px 60px;
 }
-.topbar.scrolled { border-bottom-color: rgba(212,175,55,0.3); }
-.topbar-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.topbar-logo .logo-icon {
-  width: 40px; height: 40px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 900; font-size: 16px; color: #000;
+.hero-content{position:relative;z-index:2;max-width:750px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 18px;
+  border:1px solid var(--border-gold);border-radius:50px;
+  font-size:11px;color:var(--gold);letter-spacing:1px;
+  margin-bottom:24px;font-weight:700;
+  animation:fadeUp 0.8s ease;
+  background:rgba(212,175,55,0.08);
+  backdrop-filter:blur(4px);
 }
-.topbar-logo span { font-weight: 900; font-size: 18px; color: var(--text-primary); }
-.topbar-logo span small { color: var(--gold); font-size: 12px; display: block; }
-.topbar-actions { display: flex; align-items: center; gap: 12px; }
-.topbar-actions a {
-  color: var(--text-secondary); text-decoration: none;
-  font-size: 14px; font-weight: 600; transition: 0.3s;
-  display: none;
+.hero-logo{
+  width:130px;height:130px;margin:0 auto 24px;
+  border-radius:24px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  animation:fadeUp 0.8s ease 0.1s both;
+  border:2px solid rgba(212,175,55,0.3);
 }
-@media (min-width: 768px) {
-  .topbar-actions a { display: inline-block; }
-  .topbar-actions a:hover { color: var(--gold); }
+.hero-logo img{width:100%;height:100%;object-fit:cover}
+.hero h1{
+  font-size:clamp(30px,6vw,60px);font-weight:900;line-height:1.2;margin-bottom:14px;
+  animation:fadeUp 0.8s ease 0.2s both;
+  text-shadow:0 4px 20px rgba(0,0,0,0.5);
 }
-.menu-btn {
-  width: 40px; height: 40px;
-  border: 1px solid var(--border-gold); border-radius: 10px;
-  background: transparent; color: var(--gold); font-size: 20px;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-  transition: 0.3s;
+.hero h1 span{color:var(--gold)}
+.hero p{
+  font-size:clamp(14px,1.8vw,17px);color:var(--text-secondary);line-height:1.9;
+  max-width:520px;margin:0 auto 28px;
+  animation:fadeUp 0.8s ease 0.3s both;
 }
-.menu-btn:hover { background: rgba(212,175,55,0.1); }
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;animation:fadeUp 0.8s ease 0.4s both}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 28px;border-radius:12px;
+  font-family:inherit;font-size:14px;font-weight:700;
+  text-decoration:none;cursor:pointer;border:none;transition:0.3s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#000;box-shadow:0 8px 30px var(--shadow-gold)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(212,175,55,0.3)}
+.btn-outline{background:transparent;color:var(--text-primary);border:1px solid rgba(255,255,255,0.15)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
+.hero-scroll a{color:var(--text-secondary);font-size:22px;opacity:0.6}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
 
-.hero {
-  position: relative; z-index: 1;
-  min-height: 100vh;
-  display: flex; align-items: center; justify-content: center;
-  text-align: center; padding: 120px 20px 60px;
+/* SECTIONS */
+.section{position:relative;z-index:1;padding:90px 20px}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:48px}
+.section-tag{
+  display:inline-block;padding:4px 16px;
+  background:rgba(212,175,55,0.08);
+  border:1px solid var(--border-gold);border-radius:50px;
+  font-size:11px;color:var(--gold);margin-bottom:12px;font-weight:700;
 }
-.hero-content { position: relative; z-index: 2; max-width: 750px; }
-.hero-badge {
-  display: inline-block; padding: 6px 20px;
-  border: 1px solid var(--border-gold); border-radius: 50px;
-  font-size: 12px; color: var(--gold); letter-spacing: 2px;
-  margin-bottom: 24px; animation: fadeUp 0.8s ease;
-}
-.hero-logo {
-  width: 120px; height: 120px; margin: 0 auto 24px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  border-radius: 24px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 48px; font-weight: 900; color: #000;
-  box-shadow: 0 20px 60px var(--shadow-gold);
-  animation: fadeUp 0.8s ease 0.1s both;
-}
-.hero h1 { font-size: clamp(32px, 6vw, 64px); font-weight: 900; line-height: 1.2; margin-bottom: 16px; animation: fadeUp 0.8s ease 0.2s both; }
-.hero h1 span { color: var(--gold); }
-.hero p { font-size: clamp(14px, 2vw, 18px); color: var(--text-secondary); line-height: 1.8; max-width: 550px; margin: 0 auto 30px; animation: fadeUp 0.8s ease 0.3s both; }
-.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; animation: fadeUp 0.8s ease 0.4s both; }
-.btn {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 14px 30px; border-radius: 12px;
-  font-family: inherit; font-size: 14px; font-weight: 700;
-  text-decoration: none; cursor: pointer; border: none;
-  transition: 0.3s;
-}
-.btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #000; box-shadow: 0 8px 30px var(--shadow-gold); }
-.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(212,175,55,0.3); }
-.btn-outline { background: transparent; color: var(--text-primary); border: 1px solid rgba(255,255,255,0.2); }
-.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-.btn-admin { background: transparent; color: var(--gold); border: 1px solid var(--border-gold); }
-.btn-admin:hover { background: rgba(212,175,55,0.1); transform: translateY(-3px); }
-.hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; }
-.hero-scroll a { color: var(--text-secondary); font-size: 24px; }
+.section-title{font-size:clamp(24px,4vw,38px);font-weight:900;margin-bottom:10px}
+.section-title span{color:var(--gold)}
+.section-sub{color:var(--text-secondary);font-size:14px;max-width:480px;margin:0 auto}
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+/* ABOUT MODAL TRIGGER */
+.about-trigger{
+  max-width:600px;margin:0 auto;text-align:center;padding:40px;
+  background:var(--bg-card);border:1px solid var(--border-gold);border-radius:20px;
+  transition:0.3s;
 }
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(10px); }
-}
+.about-trigger:hover{border-color:var(--gold);transform:translateY(-3px)}
+.about-trigger i{font-size:50px;color:var(--gold);margin-bottom:18px}
+.about-trigger h3{font-size:22px;margin-bottom:10px}
+.about-trigger p{color:var(--text-secondary);font-size:15px;line-height:1.9;margin-bottom:20px}
 
-.section { position: relative; z-index: 1; padding: 90px 20px; }
-.section-inner { max-width: 1100px; margin: 0 auto; }
-.section-header { text-align: center; margin-bottom: 50px; }
-.section-tag {
-  display: inline-block; padding: 4px 16px;
-  background: rgba(212,175,55,0.1);
-  border: 1px solid var(--border-gold); border-radius: 50px;
-  font-size: 12px; color: var(--gold); margin-bottom: 12px;
+/* RULES */
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.rule-btn{
+  width:100%;padding:13px 18px;
+  background:var(--bg-card);border:1px solid rgba(255,255,255,0.05);border-radius:12px;
+  color:var(--text-primary);font-family:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  transition:0.3s;text-align:right;
 }
-.section-title { font-size: clamp(26px, 4vw, 40px); font-weight: 900; margin-bottom: 12px; }
-.section-title span { color: var(--gold); }
-.section-sub { color: var(--text-secondary); font-size: 15px; max-width: 500px; margin: 0 auto; }
+.rule-btn:hover{background:var(--bg-card-hover);border-color:var(--border-gold)}
+.rule-btn i{color:var(--gold);font-size:11px;transition:0.3s;flex-shrink:0}
+.rule-btn.active{border-color:var(--border-gold);border-radius:12px 12px 0 0}
+.rule-btn.active i{transform:rotate(180deg)}
+.rule-desc{
+  background:rgba(212,175,55,0.02);border:1px solid var(--border-gold);
+  border-top:none;border-radius:0 0 12px 12px;
+  padding:0 18px;max-height:0;overflow:hidden;
+  transition:0.35s ease;margin-top:-4px;
+}
+.rule-desc.open{padding:14px 18px;max-height:250px}
+.rule-desc p{color:var(--text-secondary);font-size:13px;line-height:1.9}
 
-.about-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 20px; padding: 40px; text-align: center; max-width: 700px; margin: 0 auto; transition: 0.3s; }
-.about-card:hover { border-color: var(--gold); }
-.about-card i { font-size: 48px; color: var(--gold); margin-bottom: 20px; }
-.about-card h3 { font-size: 22px; margin-bottom: 16px; }
-.about-card p { color: var(--text-secondary); line-height: 1.9; font-size: 15px; }
+/* DISCORD */
+.discord-section{
+  background:linear-gradient(135deg,rgba(88,101,242,0.06),rgba(212,175,55,0.03));
+  border:1px solid var(--border-gold);border-radius:24px;
+  padding:60px 40px;text-align:center;
+}
+.discord-section i{font-size:56px;color:var(--discord);margin-bottom:18px}
+.discord-section h3{font-size:26px;margin-bottom:10px}
+.discord-section p{color:var(--text-secondary);font-size:14px;margin-bottom:22px}
+.btn-discord{background:var(--discord);color:#fff}
+.btn-discord:hover{background:#4752c4;transform:translateY(-3px)}
 
-.rules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-.rule-btn {
-  width: 100%; padding: 14px 18px;
-  background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px;
-  color: var(--text-primary); font-family: inherit; font-size: 14px; font-weight: 600;
-  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  transition: 0.3s; text-align: right;
+/* FOUNDERS */
+.founders-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.founder-card{
+  background:var(--bg-card);border:1px solid rgba(255,255,255,0.05);
+  border-radius:20px;padding:28px 24px;text-align:center;
+  transition:0.4s;position:relative;overflow:hidden;
 }
-.rule-btn:hover { background: var(--bg-card-hover); border-color: var(--border-gold); }
-.rule-btn i { color: var(--gold); font-size: 12px; transition: 0.3s; }
-.rule-btn.active i { transform: rotate(180deg); }
-.rule-desc {
-  background: rgba(212,175,55,0.03); border: 1px solid var(--border-gold);
-  border-top: none; border-radius: 0 0 12px 12px;
-  padding: 0 18px; max-height: 0; overflow: hidden;
-  transition: 0.35s ease; margin-top: -4px;
+.founder-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:translateX(-100%);transition:0.6s;
 }
-.rule-desc.open { padding: 16px 18px; max-height: 300px; }
-.rule-desc p { color: var(--text-secondary); font-size: 14px; line-height: 1.8; }
+.founder-card:hover{border-color:var(--border-gold);transform:translateY(-6px)}
+.founder-card:hover::before{transform:translateX(100%)}
+.founder-avatar{
+  width:76px;height:76px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;color:#000;font-weight:900;
+}
+.founder-card h4{font-size:19px;margin-bottom:2px}
+.founder-card .role{color:var(--gold);font-size:12px;font-weight:700;margin-bottom:10px}
+.founder-card p{color:var(--text-secondary);font-size:13px;line-height:1.7}
 
-.discord-section { background: linear-gradient(135deg, rgba(212,175,55,0.05), transparent); border: 1px solid var(--border-gold); border-radius: 24px; padding: 60px 40px; text-align: center; }
-.discord-section i { font-size: 56px; color: #5865F2; margin-bottom: 20px; }
-.discord-section h3 { font-size: 26px; margin-bottom: 12px; }
-.discord-section p { color: var(--text-secondary); margin-bottom: 24px; }
-.btn-discord { background: #5865F2; color: #fff; }
-.btn-discord:hover { background: #4752c4; transform: translateY(-3px); }
+/* JOBS */
+.jobs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.job-card{
+  background:var(--bg-card);border:1px solid rgba(255,255,255,0.05);border-radius:20px;
+  padding:34px 24px;text-align:center;cursor:pointer;transition:0.4s;
+}
+.job-card:hover{border-color:var(--border-gold);transform:translateY(-6px)}
+.job-icon{width:62px;height:62px;border-radius:16px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.job-icon.police{background:rgba(52,152,219,0.12);color:var(--blue)}
+.job-icon.health{background:rgba(46,204,113,0.12);color:var(--green)}
+.job-icon.justice{background:rgba(212,175,55,0.12);color:var(--gold)}
+.job-card h4{font-size:18px;margin-bottom:4px}
+.job-card p{color:var(--text-secondary);font-size:13px;line-height:1.7}
 
-.founders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
-.founder-card {
-  background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 20px; padding: 30px; text-align: center;
-  transition: 0.4s; position: relative; overflow: hidden;
+/* CREATOR */
+.creator-card{
+  background:var(--bg-card);border:1px solid var(--border-gold);border-radius:20px;
+  padding:50px 40px;text-align:center;max-width:650px;margin:0 auto;transition:0.3s;position:relative;overflow:hidden;
 }
-.founder-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  transform: translateX(-100%); transition: 0.6s;
-}
-.founder-card:hover { border-color: var(--border-gold); transform: translateY(-6px); }
-.founder-card:hover::before { transform: translateX(100%); }
-.founder-avatar {
-  width: 80px; height: 80px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  margin: 0 auto 16px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 32px; color: #000; font-weight: 900;
-}
-.founder-card h4 { font-size: 20px; margin-bottom: 4px; }
-.founder-card .role { color: var(--gold); font-size: 13px; font-weight: 600; }
-.founder-card p { color: var(--text-secondary); font-size: 13px; margin-top: 12px; line-height: 1.6; }
+.creator-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.creator-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.creator-icon{width:60px;height:60px;border-radius:16px;margin:0 auto 18px;background:rgba(212,175,55,0.1);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold)}
+.creator-card p{color:var(--text-secondary);line-height:2;font-size:15px}
+.creator-signature{margin-top:18px;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:1px}
 
-.jobs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.job-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 36px 28px; text-align: center; cursor: pointer; transition: 0.4s; }
-.job-card:hover { border-color: var(--border-gold); transform: translateY(-6px); }
-.job-icon { width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
-.job-icon.police { background: rgba(52,152,219,0.15); color: #3498db; }
-.job-icon.health { background: rgba(46,204,113,0.15); color: #2ecc71; }
-.job-icon.justice { background: rgba(212,175,55,0.15); color: var(--gold); }
-.job-card h4 { font-size: 18px; margin-bottom: 6px; }
-.job-card p { color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+/* FOOTER */
+.footer{border-top:1px solid rgba(255,255,255,0.04);padding:36px 20px;text-align:center}
+.footer-logo{font-size:18px;font-weight:900;color:var(--gold);margin-bottom:6px}
+.footer p{color:var(--text-secondary);font-size:12px}
 
-.creator-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 20px; padding: 50px 40px; text-align: center; max-width: 650px; margin: 0 auto; transition: 0.3s; position: relative; overflow: hidden; }
-.creator-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-.creator-card:hover { border-color: var(--gold); transform: translateY(-4px); }
-.creator-icon { width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 20px; background: rgba(212,175,55,0.12); display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--gold); }
-.creator-card p { color: var(--text-secondary); line-height: 2; font-size: 16px; }
-.creator-signature { margin-top: 20px; color: var(--gold); font-size: 14px; font-weight: 700; letter-spacing: 1px; }
-.footer { border-top: 1px solid rgba(255,255,255,0.05); padding: 40px 20px; text-align: center; }
-.footer-logo { font-size: 20px; font-weight: 900; color: var(--gold); margin-bottom: 8px; }
-.footer p { color: var(--text-secondary); font-size: 13px; }
+/* TOAST */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:99999;
+  background:#0d0d0d;border:1px solid var(--border-gold);border-radius:12px;
+  padding:14px 20px;display:flex;align-items:center;gap:10px;
+  min-width:260px;transform:translateX(130%);
+  transition:0.4s cubic-bezier(0.22,1,0.36,1);
+  box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+.toast.show{transform:translateX(0)}
+.toast i{font-size:18px}
+.toast.success i{color:var(--green)}
+.toast.error i{color:var(--red)}
+.toast span{font-size:13px;font-weight:600}
 
-.toast {
-  position: fixed; bottom: 30px; right: 30px; z-index: 99999;
-  background: #0d0d0d; border: 1px solid var(--border-gold); border-radius: 12px;
-  padding: 16px 24px; display: flex; align-items: center; gap: 12px;
-  min-width: 280px; transform: translateX(120%);
-  transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+/* MODALS */
+.modal-overlay{
+  position:fixed;inset:0;z-index:10000;
+  background:rgba(0,0,0,0.88);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;visibility:hidden;transition:0.3s;
 }
-.toast.show { transform: translateX(0); }
-.toast i { font-size: 20px; }
-.toast.success i { color: var(--green); }
-.toast.error i { color: var(--red); }
-.toast span { font-size: 14px; font-weight: 600; }
+.modal-overlay.active{opacity:1;visibility:visible}
+.modal{
+  background:#0d0d0d;border:1px solid var(--border-gold);border-radius:20px;
+  width:100%;max-width:520px;max-height:90vh;
+  overflow-y:auto;padding:34px;transform:scale(0.92);transition:0.3s;
+}
+.modal-overlay.active .modal{transform:scale(1)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.modal-header h3{font-size:20px}
+.modal-close{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  color:#fff;cursor:pointer;font-size:15px;
+  display:flex;align-items:center;justify-content:center;transition:0.3s;
+}
+.modal-close:hover{background:var(--red);border-color:var(--red)}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:5px}
+.form-group input,.form-group textarea{
+  width:100%;padding:11px 15px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);border-radius:10px;
+  color:var(--text-primary);font-family:inherit;font-size:14px;
+  transition:0.3s;outline:none;
+}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold);background:rgba(212,175,55,0.03)}
+.form-group textarea{min-height:80px;resize:vertical}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.15)}
+.btn-submit{
+  width:100%;padding:13px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:#000;border:none;border-radius:12px;
+  font-family:inherit;font-size:14px;font-weight:700;
+  cursor:pointer;transition:0.3s;
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--shadow-gold)}
+.btn-submit:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.form-success{text-align:center;padding:28px 0;display:none}
+.form-success.show{display:block}
+.form-success i{font-size:46px;color:var(--green);margin-bottom:14px}
+.form-success h4{font-size:19px;margin-bottom:6px}
+.form-success p{color:var(--text-secondary);font-size:14px}
 
-@media (max-width: 767px) {
-  .topbar { padding: 10px 16px; }
-  .topbar-logo span { font-size: 15px; }
-  .topbar-logo span small { font-size: 10px; }
-  .topbar-logo .logo-icon { width: 34px; height: 34px; font-size: 13px; }
-  .section { padding: 60px 16px; }
-  .about-card { padding: 28px 20px; }
-  .rules-grid { grid-template-columns: 1fr; }
-  .discord-section { padding: 40px 20px; }
-  .jobs-grid, .founders-grid { grid-template-columns: 1fr; }
-  .sidebar { width: 280px; right: -290px; }
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  .rules-grid { grid-template-columns: repeat(2, 1fr); }
-}
-.reveal { opacity: 0; transform: translateY(40px); transition: 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+/* ABOUT MODAL */
+.about-modal-text{line-height:2;color:var(--text-secondary);font-size:15px}
+.about-modal-text strong{color:var(--gold)}
 
-.modal-overlay {
-  position: fixed; inset: 0; z-index: 10000;
-  background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
-  display: flex; align-items: center; justify-content: center;
-  padding: 20px; opacity: 0; visibility: hidden; transition: 0.3s;
-}
-.modal-overlay.active { opacity: 1; visibility: visible; }
-.modal {
-  background: #0d0d0d; border: 1px solid var(--border-gold); border-radius: 20px;
-  width: 100%; max-width: 520px; max-height: 90vh;
-  overflow-y: auto; padding: 36px; transform: scale(0.9); transition: 0.3s;
-}
-.modal-overlay.active .modal { transform: scale(1); }
-.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-.modal-header h3 { font-size: 22px; }
-.modal-close {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  color: #fff; cursor: pointer; font-size: 16px;
-  display: flex; align-items: center; justify-content: center;
-  transition: 0.3s;
-}
-.modal-close:hover { background: var(--red); border-color: var(--red); }
-.form-group { margin-bottom: 16px; }
-.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-.form-group input, .form-group textarea {
-  width: 100%; padding: 12px 16px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
-  color: var(--text-primary); font-family: inherit; font-size: 14px;
-  transition: 0.3s; outline: none;
-}
-.form-group input:focus, .form-group textarea:focus { border-color: var(--gold); background: rgba(212,175,55,0.04); }
-.form-group textarea { min-height: 90px; resize: vertical; }
-.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
-.btn-submit {
-  width: 100%; padding: 14px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #000; border: none; border-radius: 12px;
-  font-family: inherit; font-size: 15px; font-weight: 700;
-  cursor: pointer; transition: 0.3s;
-}
-.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--shadow-gold); }
-.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-.form-success { text-align: center; padding: 30px 0; display: none; }
-.form-success.show { display: block; }
-.form-success i { font-size: 48px; color: var(--green); margin-bottom: 16px; }
-.form-success h4 { font-size: 20px; margin-bottom: 8px; }
-.form-success p { color: var(--text-secondary); }
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:0.7s cubic-bezier(0.22,1,0.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-.admin-dashboard { max-width: 1100px; margin: 0 auto; }
-.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
-.stat-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 24px; text-align: center; transition: 0.3s; }
-.stat-card:hover { border-color: var(--border-gold); transform: translateY(-3px); }
-.stat-card .num { font-size: 36px; font-weight: 900; margin-bottom: 4px; }
-.stat-card .lbl { color: var(--text-secondary); font-size: 13px; font-weight: 600; }
-.stat-card.total .num { color: var(--gold); }
-.stat-card.pending .num { color: var(--blue); }
-.stat-card.accepted .num { color: var(--green); }
-.stat-card.rejected .num { color: var(--red); }
-.admin-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
-.admin-tab {
-  padding: 10px 22px; border-radius: 10px;
-  background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
-  color: var(--text-secondary); cursor: pointer;
-  font-family: inherit; font-size: 13px; font-weight: 600; transition: 0.3s;
+/* RESPONSIVE */
+@media(max-width:767px){
+  .topbar{padding:8px 14px}
+  .topbar-logo-text{font-size:14px}
+  .topbar-logo-text small{font-size:9px}
+  .topbar-logo-img{width:32px;height:32px}
+  .section{padding:56px 14px}
+  .rules-grid{grid-template-columns:1fr}
+  .discord-section{padding:36px 18px}
+  .jobs-grid,.founders-grid{grid-template-columns:1fr}
+  .sidebar{width:280px;right:-290px}
+  .modal{padding:24px}
+  .hero-logo{width:100px;height:100px}
+  body::before{filter:brightness(0.1) saturate(0.6)}
+  .founder-card{padding:22px 18px}
+  .about-trigger{padding:28px 20px}
+  .creator-card{padding:34px 20px}
+  .discord-section h3{font-size:21px}
 }
-.admin-tab:hover { border-color: var(--border-gold); color: var(--text-primary); }
-.admin-tab.active { background: rgba(212,175,55,0.12); border-color: var(--border-gold); color: var(--gold); }
-.admin-search { margin-bottom: 20px; }
-.admin-search input {
-  width: 100%; padding: 12px 18px;
-  background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px;
-  color: var(--text-primary); font-family: inherit; font-size: 14px; outline: none; transition: 0.3s;
+@media(min-width:768px)and(max-width:1023px){
+  .rules-grid{grid-template-columns:repeat(2,1fr)}
 }
-.admin-search input:focus { border-color: var(--border-gold); }
-.app-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 20px; margin-bottom: 14px; transition: 0.3s; }
-.app-card:hover { border-color: var(--border-gold); }
-.app-card.accepted { border-color: rgba(46,204,113,0.3); background: rgba(46,204,113,0.03); }
-.app-card.accepted .app-status { background: rgba(46,204,113,0.15); color: var(--green); }
-.app-card.rejected { border-color: rgba(231,76,60,0.3); background: rgba(231,76,60,0.03); }
-.app-card.rejected .app-status { background: rgba(231,76,60,0.15); color: var(--red); }
-.app-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
-.app-card-header h4 { font-size: 16px; }
-.app-status { padding: 4px 14px; border-radius: 50px; font-size: 12px; font-weight: 700; background: rgba(52,152,219,0.15); color: var(--blue); }
-.app-date { color: var(--text-secondary); font-size: 12px; }
-.app-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 12px 0; }
-.app-field span { display: block; font-size: 12px; color: var(--text-secondary); }
-.app-field strong { font-size: 14px; color: var(--text-primary); }
-.app-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-.app-actions button { padding: 8px 18px; border-radius: 8px; border: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; transition: 0.3s; display: flex; align-items: center; gap: 6px; }
-.btn-accept { background: rgba(46,204,113,0.15); color: var(--green); }
-.btn-accept:hover { background: rgba(46,204,113,0.25); }
-.btn-reject { background: rgba(231,76,60,0.15); color: var(--red); }
-.btn-reject:hover { background: rgba(231,76,60,0.25); }
-.btn-delete { background: rgba(255,255,255,0.05); color: var(--text-secondary); }
-.btn-delete:hover { background: rgba(255,255,255,0.1); color: var(--red); }
-.app-notification { background: rgba(212,175,55,0.08); border: 1px solid var(--border-gold); border-radius: 10px; padding: 10px 14px; margin-top: 10px; font-size: 13px; color: var(--gold); display: flex; align-items: center; gap: 8px; }
-.admin-empty { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
-.admin-empty i { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
-.admin-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
-.admin-header h3 { font-size: 20px; }
-.admin-logout { background: transparent; border: 1px solid rgba(255,255,255,0.1); color: var(--text-secondary); padding: 8px 18px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; transition: 0.3s; }
-.admin-logout:hover { border-color: var(--red); color: var(--red); }
-.password-input-wrap { display: flex; flex-direction: column; gap: 16px; }
-.password-input-wrap input { padding: 14px 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: var(--text-primary); font-family: inherit; font-size: 16px; text-align: center; outline: none; transition: 0.3s; letter-spacing: 4px; }
-.password-input-wrap input:focus { border-color: var(--gold); }
-.password-error { color: var(--red); font-size: 13px; text-align: center; display: none; }
-.password-error.show { display: block; }
 </style>
 </head>
 <body>
 
 <div id="preloader">
-  <div class="loader-logo">Just Life RP</div>
+  <img class="preloader-logo-img" src="https://cdn.discordapp.com/attachments/1290427064239001652/1517730193492541440/file_00000000bb447243a4681a02cce7af43.png?ex=6a3757e4&is=6a360664&hm=9fadca12434e428ce70f2029766152857a000629997bb59c5ae3cc0cf7cc8b38" alt="Just Life RP">
   <div class="loader-bar"></div>
 </div>
 
@@ -439,6 +424,7 @@ body {
 <aside class="sidebar" id="sidebar">
   <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
   <div class="sidebar-logo">
+    <img class="sidebar-logo-img" src="https://cdn.discordapp.com/attachments/1290427064239001652/1517730193492541440/file_00000000bb447243a4681a02cce7af43.png?ex=6a3757e4&is=6a360664&hm=9fadca12434e428ce70f2029766152857a000629997bb59c5ae3cc0cf7cc8b38" alt="Just Life RP">
     <h2>Just Life RP</h2>
     <p>سيرفر حياة واقعية</p>
   </div>
@@ -450,14 +436,13 @@ body {
     <a href="#founders" onclick="closeSidebar()"><i class="fas fa-crown"></i> المؤسسون</a>
     <a href="#jobs" onclick="closeSidebar()"><i class="fas fa-briefcase"></i> تقديم الوظائف</a>
     <a href="#creators" onclick="closeSidebar()"><i class="fas fa-laptop-code"></i> منشئين الموقع</a>
-    <a href="#" onclick="closeSidebar(); openAdminLogin()"><i class="fas fa-shield-halved"></i> إدارة التقديمات</a>
   </nav>
 </aside>
 
 <header class="topbar" id="topbar">
   <a href="#" class="topbar-logo" onclick="scrollToTop()">
-    <div class="logo-icon">JL</div>
-    <span>Just Life <small>RP</small></span>
+    <img class="topbar-logo-img" src="https://cdn.discordapp.com/attachments/1290427064239001652/1517730193492541440/file_00000000bb447243a4681a02cce7af43.png?ex=6a3757e4&is=6a360664&hm=9fadca12434e428ce70f2029766152857a000629997bb59c5ae3cc0cf7cc8b38" alt="Just Life RP">
+    <span class="topbar-logo-text">Just Life <small>RP</small></span>
   </a>
   <div class="topbar-actions">
     <a href="#about">نبذة</a>
@@ -465,20 +450,21 @@ body {
     <a href="#discord">ديسكورد</a>
     <a href="#founders">المؤسسون</a>
     <a href="#jobs">وظائف</a>
-    <button class="menu-btn" id="menuBtn" onclick="openSidebar()"><i class="fas fa-bars"></i></button>
+    <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
   </div>
 </header>
 
 <section class="hero" id="home">
   <div class="hero-content">
-    <div class="hero-badge">✦ R E A L &nbsp; L I F E &nbsp; R P</div>
-    <div class="hero-logo">JL</div>
+    <div class="hero-badge"><i class="fas fa-star" style="font-size:9px"></i> REAL LIFE RP</div>
+    <div class="hero-logo">
+      <img src="https://cdn.discordapp.com/attachments/1290427064239001652/1517730193492541440/file_00000000bb447243a4681a02cce7af43.png?ex=6a3757e4&is=6a360664&hm=9fadca12434e428ce70f2029766152857a000629997bb59c5ae3cc0cf7cc8b38" alt="Just Life RP">
+    </div>
     <h1>Just Life <span>RP</span></h1>
     <p>سيرفر حياة واقعية يهدف إلى تقديم تجربة رول بلاي ممتعة وواقعية مع التركيز على احترام القوانين وبناء الشخصيات.</p>
     <div class="hero-btns">
-      <a href="#about" class="btn btn-primary"><i class="fas fa-info-circle"></i> نبذة عن السيرفر</a>
+      <button class="btn btn-primary" onclick="openAboutModal()"><i class="fas fa-info-circle"></i> نبذة عن السيرفر</button>
       <a href="#discord" class="btn btn-outline"><i class="fab fa-discord"></i> ديسكورد</a>
-      <a href="#" class="btn btn-admin" onclick="openAdminLogin()"><i class="fas fa-shield-halved"></i> إدارة التقديمات</a>
     </div>
   </div>
   <div class="hero-scroll"><a href="#about"><i class="fas fa-chevron-down"></i></a></div>
@@ -491,10 +477,11 @@ body {
       <h2 class="section-title">نبذة عن <span>السيرفر</span></h2>
       <p class="section-sub">تعرف على سيرفر Just Life RP</p>
     </div>
-    <div class="about-card">
+    <div class="about-trigger">
       <i class="fas fa-shield-halved"></i>
       <h3>Just Life RP</h3>
-      <p>نحن سيرفر Just Life RP، تم إنشاء السيرفر بتاريخ 24/5/2026، وهو سيرفر حياة واقعية يهدف إلى تقديم تجربة رول بلاي ممتعة وواقعية، مع التركيز على احترام القوانين وبناء شخصيات خاصة بكل لاعب، وتوفير بيئة مناسبة لجميع اللاعبين.</p>
+      <p>سيرفر حياة واقعية يهدف إلى تقديم تجربة رول بلاي ممتعة وواقعية، مع التركيز على احترام القوانين وبناء شخصيات خاصة بكل لاعب.</p>
+      <button class="btn btn-primary" onclick="openAboutModal()"><i class="fas fa-info-circle"></i> إقرأ المزيد عن السيرفر</button>
     </div>
   </div>
 </section>
@@ -532,20 +519,20 @@ body {
       <div class="founder-card">
         <div class="founder-avatar">م</div>
         <h4>مصطفى</h4>
-        <div class="role">◈ المؤسس</div>
-        <p>مؤسس السيرفر وصاحب الرؤية العامة لتطوير تجربة الرول بلاي.</p>
+        <div class="role">◈ مبرمج السيرفر والماب</div>
+        <p>المطور الرئيسي للموقع ومسؤول عن برمجة السيرفر والماب بالكامل.</p>
       </div>
       <div class="founder-card">
         <div class="founder-avatar">B</div>
         <h4>B01</h4>
-        <div class="role">◈ المؤسس</div>
-        <p>مؤسس مشارك ومسؤول عن الجانب التقني والإداري للسيرفر.</p>
+        <div class="role">◈ مؤسس السيرفر</div>
+        <p>مؤسس السيرفر وصاحب الرؤية العامة والمسؤول عن الإدارة العليا.</p>
       </div>
       <div class="founder-card">
         <div class="founder-avatar">ع</div>
         <h4>عمر</h4>
-        <div class="role">◈ المؤسس</div>
-        <p>مؤسس مشارك ومسؤول عن الإشراف على الفريق وضمان جودة اللعب.</p>
+        <div class="role">◈ ساهم في بناء السيرفر</div>
+        <p>ساهم في بناء وتطوير السيرفر ودعم البنية التحتية للمشروع.</p>
       </div>
     </div>
   </div>
@@ -587,7 +574,7 @@ body {
     </div>
     <div class="creator-card">
       <div class="creator-icon"><i class="fas fa-code"></i></div>
-      <p>تم إنشاء هذا الموقع بواسطة مصطفى، مسؤول الإدارة ومسؤول المبرمجين، وتم تصميمه وتطويره خصيصًا لسيرفر Just Life RP.</p>
+      <p>تم إنشاء هذا الموقع بواسطة مصطفى، مسؤول المبرمجين، وتم تصميمه وتطويره خصيصًا لسيرفر Just Life RP.</p>
       <div class="creator-signature">— Just Life RP Team</div>
     </div>
   </div>
@@ -598,12 +585,28 @@ body {
   <p>&copy; 2026 جميع الحقوق محفوظة لسيرفر Just Life RP</p>
 </footer>
 
+<!-- TOAST -->
 <div class="toast" id="toast">
   <i id="toastIcon" class="fas fa-check-circle"></i>
   <span id="toastMsg">تم</span>
 </div>
 
-<!-- Modal: Application Form -->
+<!-- ABOUT MODAL -->
+<div class="modal-overlay" id="aboutModal">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <h3><i class="fas fa-shield-halved" style="color:var(--gold);margin-left:8px"></i>نبذة عن السيرفر</h3>
+      <button class="modal-close" onclick="closeAboutModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="about-modal-text">
+      <p style="margin-bottom:16px">نحن سيرفر <strong>Just Life RP</strong>، تم إنشاء السيرفر بتاريخ <strong>24/5/2026</strong>، وهو سيرفر حياة واقعية يهدف إلى تقديم تجربة رول بلاي ممتعة وواقعية، مع التركيز على احترام القوانين وبناء شخصيات خاصة بكل لاعب، وتوفير بيئة مناسبة لجميع اللاعبين.</p>
+      <p style="color:var(--text-secondary)">نسعى دائماً إلى تطوير السيرفر وتقديم الأفضل لمجتمع اللاعبين، مع ضمان تجربة لعب عادلة وممتعة للجميع.</p>
+    </div>
+    <button class="btn-submit" onclick="closeAboutModal()" style="margin-top:20px">إغلاق</button>
+  </div>
+</div>
+
+<!-- FORM MODAL -->
 <div class="modal-overlay" id="formModal">
   <div class="modal">
     <div class="modal-header">
@@ -614,36 +617,36 @@ body {
       <form id="applicationForm" onsubmit="submitApplication(event)">
         <input type="hidden" id="jobType" value="">
         <div class="form-group">
-          <label>يوزرك دسكورد</label>
+          <label>يوزر ديسكورد *</label>
           <input type="text" id="discordUser" placeholder="مثال: user#1234" required>
         </div>
         <div class="form-group">
-          <label>الاسم الحقيقي</label>
+          <label>الاسم الحقيقي *</label>
           <input type="text" id="realName" placeholder="الاسم الكامل" required>
         </div>
         <div class="form-group">
-          <label>العمر الحقيقي</label>
+          <label>العمر الحقيقي *</label>
           <input type="number" id="realAge" placeholder="العمر" required min="1">
         </div>
         <div class="form-group">
-          <label>الاسم داخل المدينة</label>
+          <label>الاسم داخل المدينة *</label>
           <input type="text" id="cityName" placeholder="اسمك داخل اللعبة" required>
         </div>
         <div class="form-group">
-          <label>العمر داخل المدينة</label>
+          <label>العمر داخل المدينة *</label>
           <input type="number" id="cityAge" placeholder="عمر الشخصية" required min="1">
         </div>
         <div class="form-group">
-          <label>عدد ساعات التواجد اليومية</label>
+          <label>عدد ساعات التواجد اليومية *</label>
           <input type="text" id="hours" placeholder="مثال: 4-6 ساعات" required>
         </div>
         <div class="form-group">
-          <label>الخبرات السابقة</label>
+          <label>الخبرات السابقة *</label>
           <textarea id="experience" placeholder="اذكر خبراتك السابقة في الرول بلاي" required></textarea>
         </div>
         <div class="form-group">
-          <label>ما هي المهارات التي تمتلكها وتؤهلك للعمل الميداني؟</label>
-          <textarea id="skills" placeholder="مهاراتك التي تؤهلك للعمل" required></textarea>
+          <label>المهارات *</label>
+          <textarea id="skills" placeholder="ما هي المهارات التي تمتلكها وتؤهلك للعمل؟" required></textarea>
         </div>
         <button type="submit" class="btn-submit" id="submitBtn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
       </form>
@@ -656,566 +659,233 @@ body {
   </div>
 </div>
 
-<!-- Modal: Admin Login -->
-<div class="modal-overlay" id="adminLoginModal">
-  <div class="modal" style="max-width: 400px;">
-    <div class="modal-header">
-      <h3>دخول لوحة الإدارة</h3>
-      <button class="modal-close" onclick="closeAdminLogin()"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="password-input-wrap">
-      <input type="password" id="adminPass" placeholder="كلمة المرور">
-      <button class="btn-submit" onclick="checkAdminPass()"><i class="fas fa-lock"></i> دخول</button>
-      <div class="password-error" id="passError">كلمة المرور غير صحيحة</div>
-    </div>
-  </div>
-</div>
-
-<!-- Modal: Admin Dashboard -->
-<div class="modal-overlay" id="adminDashboardModal">
-  <div class="modal" style="max-width: 900px;">
-    <div class="modal-header">
-      <h3><i class="fas fa-shield-halved" style="color: var(--gold);"></i> لوحة إدارة التقديمات</h3>
-      <button class="modal-close" onclick="closeAdminDashboard()"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="admin-dashboard" id="adminDashboard"></div>
-  </div>
-</div>
-
 <script>
-(function() {
-  "use strict";
+(function(){
+"use strict";
 
-  // ===================== DATA LAYER =====================
-  var STORAGE_KEY = 'justlife_applications';
+var WEBHOOKS = {
+  police: 'https://discord.com/api/webhooks/1517679504959602698/pHVNlJzaqk4l3qxXsaSXCHqf-st0IJD4zrzbJY5WzTAIfu6JAEB3vRYtckDE-TrW3XY4',
+  health: 'https://discord.com/api/webhooks/1517679704877043803/oSQhAK4UJHEcZ_k1C3O-WH6jrWfdcg2J75VsJ9YfELN-WChi3LUfPmr1gv2RsK8jjicb',
+  justice: 'https://discord.com/api/webhooks/1517680029298069605/uYJEyuP-6PgMCAk6Gq6xwzNRxwfhHkda9w_6ydS86Y_HN04CivoZMnXHyKQ6Y97RT6YZ'
+};
 
-  function getApps() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch(e) {
-      return [];
+var JOB_NAMES = { police: 'الشرطة', health: 'وزارة الصحة', justice: 'وزارة العدل' };
+
+// ===================== RULES =====================
+var rules = [
+  { title: 'Metagaming', desc: 'استخدام أي معلومات تحصل عليها من خارج اللعبة مثل البثوث أو الديسكورد أو اليوتيوب داخل شخصيتك يعتبر مخالفة صريحة.' },
+  { title: 'PowerGaming', desc: 'فرض أفعال أو أوامر على اللاعب الآخر دون إعطائه فرصة للرد أو التصرف بشكل طبيعي، أو استخدام وسائل غير موجودة في اللعبة.' },
+  { title: 'NLR', desc: 'بعد الإغماء الكامل لا تستطيع تذكر أي أحداث أو عداوات. عند إنعاشك من قبل المسعفين تستطيع تذكر الأحداث، أما إذا تم إعطاؤك إبرة من العيادة الخاصة فلا تتذكر أي شيء.' },
+  { title: 'NVL', desc: 'عدم الخوف على حياتك بشكل واقعي يعتبر مخالفة. يجب التصرف وكأن حياتك حقيقية عند التعرض للخطر أو التهديد بالسلاح.' },
+  { title: 'RDM', desc: 'قتل اللاعبين دون سبب منطقي أو عداوة مبنية داخل الرول بلاي يعتبر مخالفة وتعرضك لعقوبات شديدة.' },
+  { title: 'الأسماء الممنوعة', desc: 'يمنع استخدام أسماء المشاهير أو الشخصيات المعروفة. يجب اختيار اسم واقعي ومناسب ويمنع استخدام الأسماء المخلة.' },
+  { title: 'الثغرات والقلتشات', desc: 'يمنع منعاً باتاً استغلال أي ثغرات أو قلتشات في اللعبة للحصول على مصلحة شخصية أو أفضلية على اللاعبين الآخرين.' },
+  { title: 'بناء الشخصية', desc: 'يجب بناء شخصية خاصة بك داخل اللعبة والالتزام بتقمصها بشكل واقعي طوال فترة اللعب.' },
+  { title: 'الاستدراج خارج الرول', desc: 'يمنع استدراج أي لاعب من الديسكورد إلى موقع معين داخل اللعبة بهدف خطفه أو إيذائه.' },
+  { title: 'قتل البوتات', desc: 'يمنع قتل البوتات الموجودة في الأماكن العامة مثل البقالة أو الكوفي. يعتبرون موظفين حقيقيين.' },
+  { title: 'الخروج عن الرول', desc: 'يمنع الخروج عن الرول بلاي بأي شكل من الأشكال أثناء تواجدك داخل الماب.' },
+  { title: 'التدخل بالسيناريو', desc: 'يمنع التدخل في سيناريو لا تملك أي علاقة به، حتى لو بدافع المساعدة.' },
+  { title: 'النسيان', desc: 'يمنع قتل الأشخاص بالسلاح بحجة النسيان. يجب استخدام العصا أو أداة مناسبة لإنهاء السيناريو.' },
+  { title: 'التواصل خارج الرول', desc: 'يمنع التواصل مع اللاعبين خارج الرول بلاي أثناء السيناريوهات لضمان واقعية اللعب.' },
+  { title: 'القيادة الواقعية', desc: 'يجب الالتزام بقوانين المرور والقيادة بشكل واقعي، ويمنع القيادة المتهورة أو استخدام المركبة كسلاح.' },
+  { title: 'رفع اليد', desc: 'إذا وجه لك أحد اللاعبين سلاحاً وطلب رفع يدك، يجب الامتثال فوراً ويمنع إخراج أي سلاح.' },
+  { title: 'العداوات', desc: 'يمنع تكوين عداوات لأسباب تافهة أو لأمور خارج الماب. يجب أن تكون العداوات مبنية على أحداث داخل الرول بلاي.' },
+  { title: 'الحركات التي تعطي أفضلية', desc: 'يمنع استخدام الحركات التي تعطي اللاعب أفضلية غير عادلة مثل الانبطاح السريع أو التخبي.' },
+  { title: 'سرقة السيارات', desc: 'يمنع سرقة سيارات المواطنين أو المركبات الحكومية. يسمح بقيادتها فقط بإذن صاحبها.' },
+  { title: 'VDM', desc: 'يمنع استخدام المركبات كسلاح ضد اللاعبين أو دهسهم بشكل متعمد.' },
+  { title: 'التكلبيش', desc: 'يمنع تكلبيش أي شخص بدون سبب وجيه، أو بدون رفع يد مسبق، أو خارج حالة إطلاق نار.' },
+  { title: 'المقاومة بالسلاح', desc: 'يسمح بالمقاومة إذا كان السلاح بحوزتك، لكن يمنع إذا كان عدد المهاجمين أكثر منك باثنين.' },
+  { title: 'مقاومة السلاح الأبيض', desc: 'يمنع مقاومة السلاح الأبيض باستخدام سلاح ناري، يجب استخدام سلاح مناسب للموقف.' },
+  { title: 'العودة للسيناريو', desc: 'يمنع العودة للسيناريو بعد السقوط إلا بتذكير من زميلك الموجود معك في نفس السيناريو.' },
+  { title: 'الخروج أثناء السيناريو', desc: 'يمنع الخروج من اللعبة أثناء السيناريو إلا لعذر قوي جداً، ويعتبر هروباً من الرول بلاي.' }
+];
+
+var rulesContainer = document.getElementById('rulesContainer');
+if(rulesContainer){
+  rules.forEach(function(r){
+    var wrapper=document.createElement('div');
+    var btn=document.createElement('button');
+    btn.className='rule-btn';
+    btn.innerHTML='<span>'+r.title+'</span><i class="fas fa-chevron-down"></i>';
+    var descDiv=document.createElement('div');
+    descDiv.className='rule-desc';
+    descDiv.innerHTML='<p>'+r.desc+'</p>';
+    btn.addEventListener('click',function(){
+      var isOpen=descDiv.classList.contains('open');
+      document.querySelectorAll('.rule-desc.open').forEach(function(d){d.classList.remove('open')});
+      document.querySelectorAll('.rule-btn.active').forEach(function(b){b.classList.remove('active')});
+      if(!isOpen){descDiv.classList.add('open');btn.classList.add('active')}
+    });
+    wrapper.appendChild(btn);
+    wrapper.appendChild(descDiv);
+    rulesContainer.appendChild(wrapper);
+  });
+}
+
+// ===================== PARTICLES =====================
+var canvas=document.getElementById('particles-canvas');
+if(canvas){
+  var ctx=canvas.getContext('2d');
+  var particles=[];
+  function resizeCanvas(){
+    canvas.width=window.innerWidth;
+    canvas.height=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight);
+  }
+  function Particle(){
+    this.x=Math.random()*canvas.width;
+    this.y=Math.random()*canvas.height;
+    this.size=Math.random()*2+0.5;
+    this.speedX=(Math.random()-0.5)*0.3;
+    this.speedY=(Math.random()-0.5)*0.3;
+    this.opacity=Math.random()*0.4+0.1;
+  }
+  Particle.prototype.update=function(){
+    this.x+=this.speedX;this.y+=this.speedY;
+    if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height){
+      this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;
     }
-  }
+  };
+  Particle.prototype.draw=function(){
+    ctx.fillStyle='rgba(212,175,55,'+this.opacity+')';
+    ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();
+  };
+  for(var i=0;i<60;i++)particles.push(new Particle());
+  resizeCanvas();
+  window.addEventListener('resize',resizeCanvas);
+  (function anim(){ctx.clearRect(0,0,canvas.width,canvas.height);for(var i=0;i<particles.length;i++){particles[i].update();particles[i].draw()}requestAnimationFrame(anim)})();
+}
 
-  function saveApps(apps) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
-    } catch(e) {
-      console.error('Failed to save apps:', e);
-    }
-  }
+// ===================== SIDEBAR =====================
+var sidebar=document.getElementById('sidebar');
+var sidebarOverlay=document.getElementById('sidebarOverlay');
+window.openSidebar=function(){sidebar.classList.add('active');sidebarOverlay.classList.add('active');document.body.style.overflow='hidden'};
+window.closeSidebar=function(){sidebar.classList.remove('active');sidebarOverlay.classList.remove('active');document.body.style.overflow=''};
+document.getElementById('menuBtn').addEventListener('click',openSidebar);
+document.getElementById('sidebarClose').addEventListener('click',closeSidebar);
+sidebarOverlay.addEventListener('click',closeSidebar);
 
-  function generateId() {
-    return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
-  }
+// ===================== TOPBAR SCROLL =====================
+window.addEventListener('scroll',function(){
+  var tb=document.getElementById('topbar');
+  if(tb){window.scrollY>50?tb.classList.add('scrolled'):tb.classList.remove('scrolled')}
+});
 
-  // ===================== RULES =====================
-  var rules = [
-    { title: 'Metagaming', desc: 'أي معلومة تحصل عليها من خارج المدينة مثل البثوث أو الديسكورد أو اليوتيوب تعتبر مخالفة.' },
-    { title: 'PowerGaming', desc: 'استخدام وسائل غير موجودة في اللعبة للحصول على أفضلية أو التصرف بشكل غير واقعي.' },
-    { title: 'NLR', desc: 'في حال الإغماء الكامل لا تستطيع الكلام أو الحركة أو فعل أي شيء، وعند إنعاشك من قبل المسعفين تستطيع تذكر الأحداث، أما إذا تم إعطاؤك إبرة من العيادة الخاصة فلا تتذكر الأحداث أو العداوات.' },
-    { title: 'NVL', desc: 'عدم الخوف على حياتك بشكل واقعي عند التعرض للخطر أو التهديد بالسلاح يعتبر مخالفة.' },
-    { title: 'RDM', desc: 'قتل الأشخاص دون سبب أو عداوة أو تهديد يعتبر مخالفة.' },
-    { title: 'الأسماء الممنوعة', desc: 'يمنع استخدام أسماء المشاهير مثل كافح المكافح، ويجب اختيار اسم مفهوم ومناسب ويمنع استخدام الأسماء المخلة أو المشهورة.' },
-    { title: 'الثغرات والقلتشات', desc: 'يمنع استغلال الثغرات أو القلتشات لتحقيق مصالح شخصية.' },
-    { title: 'بناء الشخصية', desc: 'يجب بناء شخصية خاصة بك وتقمص الرول بلاي.' },
-    { title: 'الاستدراج خارج الرول', desc: 'يمنع طلب شخص من الديسكورد الذهاب لموقع معين من أجل خطفه.' },
-    { title: 'قتل البوتات', desc: 'يمنع قتل البوتات الموجودة في البقالة أو الكوفي ويعتبرون موظفين حقيقيين.' },
-    { title: 'الخروج عن الرول بلاي', desc: 'يمنع الخروج عن الرول بلاي بأي شكل داخل الماب.' },
-    { title: 'التدخل بالسيناريوهات', desc: 'يمنع دخول سيناريو لا تملك علاقة به.' },
-    { title: 'النسيان', desc: 'يمنع قتل الأشخاص بالسلاح بحجة النسيان ويجب استخدام العصا أو أداة مناسبة.' },
-    { title: 'التواصل خارج الرول', desc: 'يمنع التواصل خارج الرول بلاي أثناء الأحداث.' },
-    { title: 'القيادة الواقعية', desc: 'يجب الالتزام بالقيادة الواقعية وعدم القيادة المتهورة.' },
-    { title: 'رفع اليد', desc: 'إذا كتب شخص "ارفع يدك" يمنع إخراج أي سلاح.' },
-    { title: 'العداوات', desc: 'يمنع تكوين عداوات لأسباب تافهة أو لأمور خارج الماب.' },
-    { title: 'الحركات التي تعطي أفضلية', desc: 'يمنع استخدام الحركات التي تعطي اللاعب أفضلية مثل الانبطاح.' },
-    { title: 'الأسماء المخلة أو المشهورة', desc: 'يجب اختيار اسم مفهوم ومناسب ويمنع استخدام الأسماء المخلة أو المشهورة.' },
-    { title: 'سرقة السيارات', desc: 'يمنع سرقة سيارات المواطنين أو الجهات الحكومية ويسمح بقيادتها بإذن صاحبها.' },
-    { title: 'VDM', desc: 'يمنع استخدام المركبات ضد اللاعبين.' },
-    { title: 'التكلبيش', desc: 'يمنع تكلبيش شخص بدون سبب أو بدون رفع يد أو حالة إطلاق نار.' },
-    { title: 'المقاومة بالسلاح', desc: 'يسمح بالمقاومة إذا كان السلاح بيدك، ويمنع إذا كان عدد المهاجمين أكثر منك باثنين.' },
-    { title: 'مقاومة السلاح الأبيض', desc: 'يمنع مقاومة السلاح الأبيض بسلاح ناري.' },
-    { title: 'العودة للسيناريو', desc: 'يمنع العودة للسيناريو بعد السقوط إلا بتذكير من زميلك.' },
-    { title: 'الخروج أثناء السيناريو', desc: 'يمنع الخروج أثناء السيناريو إلا بسبب قوي.' }
+// ===================== REVEAL ON SCROLL =====================
+var revealElements=document.querySelectorAll('.reveal');
+if(revealElements.length>0&&'IntersectionObserver' in window){
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
+  },{threshold:0.1});
+  revealElements.forEach(function(el){observer.observe(el)});
+}else{
+  revealElements.forEach(function(el){el.classList.add('visible')});
+}
+
+// ===================== PRELOADER =====================
+window.addEventListener('load',function(){
+  setTimeout(function(){var p=document.getElementById('preloader');if(p)p.classList.add('hidden')},600);
+});
+setTimeout(function(){
+  var p=document.getElementById('preloader');
+  if(p&&!p.classList.contains('hidden'))p.classList.add('hidden');
+},3000);
+
+// ===================== TOAST =====================
+window.showToast=function(type,msg){
+  var toast=document.getElementById('toast');
+  var icon=document.getElementById('toastIcon');
+  var text=document.getElementById('toastMsg');
+  if(!toast)return;
+  toast.className='toast '+type;
+  icon.className=type==='success'?'fas fa-check-circle':'fas fa-exclamation-circle';
+  text.textContent=msg;
+  toast.classList.add('show');
+  setTimeout(function(){toast.classList.remove('show')},4000);
+};
+
+// ===================== ABOUT MODAL =====================
+var aboutModal=document.getElementById('aboutModal');
+window.openAboutModal=function(){aboutModal.classList.add('active');document.body.style.overflow='hidden'};
+window.closeAboutModal=function(){aboutModal.classList.remove('active');document.body.style.overflow=''};
+aboutModal.addEventListener('click',function(e){if(e.target===aboutModal)closeAboutModal()});
+
+// ===================== FORM MODAL =====================
+var formModal=document.getElementById('formModal');
+var formModalTitle=document.getElementById('formModalTitle');
+var jobTypeInput=document.getElementById('jobType');
+var applicationForm=document.getElementById('applicationForm');
+var formSuccess=document.getElementById('formSuccess');
+var submitBtn=document.getElementById('submitBtn');
+
+window.openFormModal=function(job){
+  jobTypeInput.value=job;
+  formModalTitle.textContent='تقديم على '+JOB_NAMES[job];
+  applicationForm.style.display='block';
+  formSuccess.classList.remove('show');
+  applicationForm.reset();
+  formModal.classList.add('active');
+  document.body.style.overflow='hidden';
+};
+
+window.closeFormModal=function(){formModal.classList.remove('active');document.body.style.overflow=''};
+formModal.addEventListener('click',function(e){if(e.target===formModal)closeFormModal()});
+
+window.submitApplication=function(e){
+  e.preventDefault();
+  var job=jobTypeInput.value;
+  if(!job)return;
+  var webhookUrl=WEBHOOKS[job];
+  if(!webhookUrl){showToast('error','حدث خطأ في تكوين الطلب');return}
+
+  var fields=[
+    {name:'الوظيفة',value:'**'+JOB_NAMES[job]+'**',inline:true},
+    {name:'يوزر ديسكورد',value:document.getElementById('discordUser').value,inline:true},
+    {name:'الاسم الحقيقي',value:document.getElementById('realName').value,inline:true},
+    {name:'العمر الحقيقي',value:document.getElementById('realAge').value,inline:true},
+    {name:'الاسم داخل المدينة',value:document.getElementById('cityName').value,inline:true},
+    {name:'العمر داخل المدينة',value:document.getElementById('cityAge').value,inline:true},
+    {name:'ساعات التواجد',value:document.getElementById('hours').value,inline:true},
+    {name:'الخبرات السابقة',value:document.getElementById('experience').value,inline:false},
+    {name:'المهارات',value:document.getElementById('skills').value,inline:false}
   ];
 
-  var rulesContainer = document.getElementById('rulesContainer');
-  if (rulesContainer) {
-    rules.forEach(function(r) {
-      var wrapper = document.createElement('div');
-      var btn = document.createElement('button');
-      btn.className = 'rule-btn';
-      btn.innerHTML = '<span>' + r.title + '</span><i class="fas fa-chevron-down"></i>';
-
-      var descDiv = document.createElement('div');
-      descDiv.className = 'rule-desc';
-      descDiv.innerHTML = '<p>' + r.desc + '</p>';
-
-      btn.addEventListener('click', function() {
-        var isOpen = descDiv.classList.contains('open');
-        var allDescs = document.querySelectorAll('.rule-desc.open');
-        var allBtns = document.querySelectorAll('.rule-btn.active');
-        for (var i = 0; i < allDescs.length; i++) {
-          allDescs[i].classList.remove('open');
-        }
-        for (var i = 0; i < allBtns.length; i++) {
-          allBtns[i].classList.remove('active');
-        }
-        if (!isOpen) {
-          descDiv.classList.add('open');
-          btn.classList.add('active');
-        }
-      });
-
-      wrapper.appendChild(btn);
-      wrapper.appendChild(descDiv);
-      rulesContainer.appendChild(wrapper);
-    });
-  }
-
-  // ===================== PARTICLES =====================
-  var canvas = document.getElementById('particles-canvas');
-  if (canvas) {
-    var ctx = canvas.getContext('2d');
-    var particles = [];
-    var animId;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = Math.max(
-        document.documentElement.scrollHeight,
-        document.body.scrollHeight,
-        window.innerHeight
-      );
-    }
-
-    function Particle() {
-      this.x = Math.random() * canvas.width;
-      this.y = Math.random() * canvas.height;
-      this.size = Math.random() * 2 + 0.5;
-      this.speedX = (Math.random() - 0.5) * 0.3;
-      this.speedY = (Math.random() - 0.5) * 0.3;
-      this.opacity = Math.random() * 0.5 + 0.1;
-    }
-    Particle.prototype.update = function() {
-      this.x += this.speedX;
-      this.y += this.speedY;
-      if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-      }
-    };
-    Particle.prototype.draw = function() {
-      ctx.fillStyle = 'rgba(212, 175, 55, ' + this.opacity + ')';
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fill();
-    };
-
-    for (var i = 0; i < 60; i++) {
-      particles.push(new Particle());
-    }
-
-    function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (var i = 0; i < particles.length; i++) {
-        particles[i].update();
-        particles[i].draw();
-      }
-      animId = requestAnimationFrame(animateParticles);
-    }
-
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    animateParticles();
-  }
-
-  // ===================== SIDEBAR =====================
-  var sidebar = document.getElementById('sidebar');
-  var sidebarOverlay = document.getElementById('sidebarOverlay');
-
-  window.openSidebar = function() {
-    sidebar.classList.add('active');
-    sidebarOverlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
+  var embed={
+    title:'تقديم وظيفة جديدة',
+    color:0xd4af37,
+    fields:fields,
+    footer:{text:'Just Life RP • تم الإرسال في '+new Date().toLocaleString('ar-SA')},
+    timestamp:new Date().toISOString()
   };
 
-  window.closeSidebar = function() {
-    sidebar.classList.remove('active');
-    sidebarOverlay.classList.remove('active');
-    document.body.style.overflow = '';
-  };
+  submitBtn.disabled=true;
+  submitBtn.innerHTML='<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
 
-  document.getElementById('sidebarClose').addEventListener('click', closeSidebar);
-  sidebarOverlay.addEventListener('click', closeSidebar);
-
-  // ===================== TOPBAR SCROLL =====================
-  window.addEventListener('scroll', function() {
-    var topbar = document.getElementById('topbar');
-    if (topbar) {
-      if (window.scrollY > 50) {
-        topbar.classList.add('scrolled');
-      } else {
-        topbar.classList.remove('scrolled');
-      }
+  fetch(webhookUrl,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({embeds:[embed]})
+  }).then(function(res){
+    if(res.ok){
+      applicationForm.style.display='none';
+      formSuccess.classList.add('show');
+      showToast('success','تم إرسال الطلب بنجاح!');
+    }else{
+      showToast('error','فشل الإرسال. حاول مرة أخرى.');
     }
+  }).catch(function(){
+    showToast('error','حدث خطأ في الاتصال. تأكد من اتصالك بالإنترنت.');
+  }).finally(function(){
+    submitBtn.disabled=false;
+    submitBtn.innerHTML='<i class="fas fa-paper-plane"></i> إرسال الطلب';
   });
+};
 
-  // ===================== REVEAL ON SCROLL =====================
-  var revealElements = document.querySelectorAll('.reveal');
-  if (revealElements.length > 0 && 'IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
+// ===================== KEYBOARD =====================
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeAboutModal();closeFormModal();closeSidebar()}
+});
 
-    revealElements.forEach(function(el) {
-      observer.observe(el);
-    });
-  } else {
-    revealElements.forEach(function(el) {
-      el.classList.add('visible');
-    });
-  }
-
-  // ===================== PRELOADER =====================
-  window.addEventListener('load', function() {
-    setTimeout(function() {
-      var preloader = document.getElementById('preloader');
-      if (preloader) preloader.classList.add('hidden');
-    }, 800);
-  });
-
-  // Also hide preloader after 3s even if load event hasn't fired
-  setTimeout(function() {
-    var preloader = document.getElementById('preloader');
-    if (preloader && !preloader.classList.contains('hidden')) {
-      preloader.classList.add('hidden');
-    }
-  }, 3000);
-
-  // ===================== TOAST =====================
-  window.showToast = function(type, msg) {
-    var toast = document.getElementById('toast');
-    var icon = document.getElementById('toastIcon');
-    var text = document.getElementById('toastMsg');
-    if (!toast) return;
-    toast.className = 'toast ' + type;
-    icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
-    text.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(function() {
-      toast.classList.remove('show');
-    }, 4000);
-  };
-
-  // ===================== FORM MODAL =====================
-  var formModal = document.getElementById('formModal');
-  var formModalTitle = document.getElementById('formModalTitle');
-  var jobTypeInput = document.getElementById('jobType');
-  var applicationForm = document.getElementById('applicationForm');
-  var formSuccess = document.getElementById('formSuccess');
-
-  var JOB_NAMES = {
-    police: 'الشرطة',
-    health: 'وزارة الصحة',
-    justice: 'وزارة العدل'
-  };
-
-  window.openFormModal = function(job) {
-    if (!jobTypeInput || !formModalTitle || !applicationForm || !formSuccess) return;
-    jobTypeInput.value = job;
-    formModalTitle.textContent = 'تقديم على ' + JOB_NAMES[job];
-    applicationForm.style.display = 'block';
-    formSuccess.classList.remove('show');
-    applicationForm.reset();
-    formModal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  };
-
-  window.closeFormModal = function() {
-    formModal.classList.remove('active');
-    document.body.style.overflow = '';
-  };
-
-  formModal.addEventListener('click', function(e) {
-    if (e.target === formModal) closeFormModal();
-  });
-
-  window.submitApplication = function(e) {
-    e.preventDefault();
-    var job = jobTypeInput.value;
-    if (!job) return;
-
-    var app = {
-      id: generateId(),
-      jobType: job,
-      discordUser: document.getElementById('discordUser').value,
-      realName: document.getElementById('realName').value,
-      realAge: document.getElementById('realAge').value,
-      cityName: document.getElementById('cityName').value,
-      cityAge: document.getElementById('cityAge').value,
-      hours: document.getElementById('hours').value,
-      experience: document.getElementById('experience').value,
-      skills: document.getElementById('skills').value,
-      status: 'pending',
-      createdAt: new Date().toISOString(),
-      statusChangedAt: null,
-      notification: null
-    };
-
-    var apps = getApps();
-    apps.push(app);
-    saveApps(apps);
-
-    applicationForm.style.display = 'none';
-    formSuccess.classList.add('show');
-    showToast('success', 'تم إرسال الطلب بنجاح!');
-  };
-
-  // ===================== ADMIN LOGIN =====================
-  var ADMIN_PASS = 'JUSTLIFEADMİN';
-  var adminLoginModal = document.getElementById('adminLoginModal');
-  var adminDashboardModal = document.getElementById('adminDashboardModal');
-  var adminPass = document.getElementById('adminPass');
-  var passError = document.getElementById('passError');
-
-  window.openAdminLogin = function() {
-    adminLoginModal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    passError.classList.remove('show');
-    adminPass.value = '';
-    setTimeout(function() { adminPass.focus(); }, 200);
-  };
-
-  window.closeAdminLogin = function() {
-    adminLoginModal.classList.remove('active');
-    document.body.style.overflow = '';
-  };
-
-  adminLoginModal.addEventListener('click', function(e) {
-    if (e.target === adminLoginModal) closeAdminLogin();
-  });
-
-  adminPass.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') checkAdminPass();
-  });
-
-  window.checkAdminPass = function() {
-    if (adminPass.value === ADMIN_PASS) {
-      closeAdminLogin();
-      renderAdminDashboard();
-      adminDashboardModal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    } else {
-      passError.classList.add('show');
-      adminPass.value = '';
-      adminPass.focus();
-    }
-  };
-
-  window.closeAdminDashboard = function() {
-    adminDashboardModal.classList.remove('active');
-    document.body.style.overflow = '';
-  };
-
-  adminDashboardModal.addEventListener('click', function(e) {
-    if (e.target === adminDashboardModal) closeAdminDashboard();
-  });
-
-  // ===================== ADMIN DASHBOARD =====================
-  var adminCurrentTab = 'pending';
-
-  function renderAdminDashboard() {
-    var apps = getApps();
-    var total = apps.length;
-    var pending = 0, accepted = 0, rejected = 0;
-
-    for (var i = 0; i < apps.length; i++) {
-      if (apps[i].status === 'pending') pending++;
-      else if (apps[i].status === 'accepted') accepted++;
-      else if (apps[i].status === 'rejected') rejected++;
-    }
-
-    var dashboard = document.getElementById('adminDashboard');
-    if (!dashboard) return;
-
-    dashboard.innerHTML =
-      '<div class="admin-stats">' +
-        '<div class="stat-card total"><div class="num">' + total + '</div><div class="lbl">إجمالي الطلبات</div></div>' +
-        '<div class="stat-card pending"><div class="num">' + pending + '</div><div class="lbl">معلقة</div></div>' +
-        '<div class="stat-card accepted"><div class="num">' + accepted + '</div><div class="lbl">مقبولة</div></div>' +
-        '<div class="stat-card rejected"><div class="num">' + rejected + '</div><div class="lbl">مرفوضة</div></div>' +
-      '</div>' +
-      '<div class="admin-header">' +
-        '<h3><span id="adminTabTitle">الطلبات المعلقة</span></h3>' +
-        '<button class="admin-logout" onclick="closeAdminDashboard(); showToast(\'success\', \'تم تسجيل الخروج\')"><i class="fas fa-sign-out-alt"></i> خروج</button>' +
-      '</div>' +
-      '<div class="admin-tabs">' +
-        '<button class="admin-tab' + (adminCurrentTab === 'pending' ? ' active' : '') + '" onclick="switchAdminTab(\'pending\')"> معلقة (' + pending + ')</button>' +
-        '<button class="admin-tab' + (adminCurrentTab === 'accepted' ? ' active' : '') + '" onclick="switchAdminTab(\'accepted\')"> مقبولة (' + accepted + ')</button>' +
-        '<button class="admin-tab' + (adminCurrentTab === 'rejected' ? ' active' : '') + '" onclick="switchAdminTab(\'rejected\')"> مرفوضة (' + rejected + ')</button>' +
-        '<button class="admin-tab' + (adminCurrentTab === 'all' ? ' active' : '') + '" onclick="switchAdminTab(\'all\')"> جميع الطلبات (' + total + ')</button>' +
-      '</div>' +
-      '<div class="admin-search"><input type="text" id="adminSearch" placeholder="بحث بالاسم أو اليوزر..." oninput="renderAdminList()"></div>' +
-      '<div id="adminList"></div>';
-
-    renderAdminList();
-  }
-
-  window.switchAdminTab = function(tab) {
-    adminCurrentTab = tab;
-    renderAdminDashboard();
-  };
-
-  window.renderAdminList = function() {
-    var apps = getApps();
-    var searchInput = document.getElementById('adminSearch');
-    var query = searchInput ? searchInput.value.toLowerCase() : '';
-    var container = document.getElementById('adminList');
-    if (!container) return;
-
-    var filtered = [];
-    for (var i = 0; i < apps.length; i++) {
-      var a = apps[i];
-      if (adminCurrentTab !== 'all' && a.status !== adminCurrentTab) continue;
-      if (query) {
-        var match = (a.realName && a.realName.toLowerCase().indexOf(query) !== -1) ||
-                    (a.discordUser && a.discordUser.toLowerCase().indexOf(query) !== -1) ||
-                    (a.cityName && a.cityName.toLowerCase().indexOf(query) !== -1);
-        if (!match) continue;
-      }
-      filtered.push(a);
-    }
-
-    var tabTitles = {
-      pending: 'الطلبات المعلقة',
-      accepted: 'الطلبات المقبولة',
-      rejected: 'الطلبات المرفوضة',
-      all: 'جميع الطلبات'
-    };
-    var titleEl = document.getElementById('adminTabTitle');
-    if (titleEl) titleEl.textContent = tabTitles[adminCurrentTab] || 'جميع الطلبات';
-
-    if (filtered.length === 0) {
-      container.innerHTML = '<div class="admin-empty"><i class="fas fa-inbox"></i><p>لا توجد طلبات</p></div>';
-      return;
-    }
-
-    var html = '';
-    for (var i = 0; i < filtered.length; i++) {
-      var a = filtered[i];
-      var statusText = a.status === 'pending' ? 'معلق' : (a.status === 'accepted' ? 'مقبول' : 'مرفوض');
-      var createdDate = new Date(a.createdAt).toLocaleDateString('ar-SA') + ' ' + new Date(a.createdAt).toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
-
-      var statusChangeHtml = '';
-      if (a.statusChangedAt) {
-        var changeDate = new Date(a.statusChangedAt).toLocaleDateString('ar-SA') + ' ' + new Date(a.statusChangedAt).toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
-        var statusLabel = a.status === 'accepted' ? 'تم القبول' : 'تم الرفض';
-        var statusColor = a.status === 'accepted' ? 'var(--green)' : 'var(--red)';
-        statusChangeHtml = '<div class="app-date" style="margin-top:4px"><i class="fas fa-check-circle" style="color:' + statusColor + '"></i> ' + statusLabel + ': ' + changeDate + '</div>';
-      }
-
-      var notificationHtml = '';
-      if (a.notification) {
-        notificationHtml = '<div class="app-notification"><i class="fas fa-bell"></i> ' + a.notification + '</div>';
-      }
-
-      var acceptBtn = a.status !== 'accepted' ? '<button class="btn-accept" onclick="acceptApp(\'' + a.id + '\')"><i class="fas fa-check"></i> قبول</button>' : '';
-      var rejectBtn = a.status !== 'rejected' ? '<button class="btn-reject" onclick="rejectApp(\'' + a.id + '\')"><i class="fas fa-times"></i> رفض</button>' : '';
-
-      html += '' +
-        '<div class="app-card ' + a.status + '">' +
-          '<div class="app-card-header">' +
-            '<h4>' + (a.realName || '') + '</h4>' +
-            '<span class="app-status">' + statusText + '</span>' +
-          '</div>' +
-          '<div class="app-date"><i class="fas fa-clock"></i> ' + createdDate + '</div>' +
-          statusChangeHtml +
-          '<div class="app-fields">' +
-            '<div class="app-field"><span>الوظيفة</span><strong>' + (JOB_NAMES[a.jobType] || a.jobType) + '</strong></div>' +
-            '<div class="app-field"><span>دسكورد</span><strong>' + (a.discordUser || '') + '</strong></div>' +
-            '<div class="app-field"><span>العمر الحقيقي</span><strong>' + (a.realAge || '') + '</strong></div>' +
-            '<div class="app-field"><span>اسم المدينة</span><strong>' + (a.cityName || '') + '</strong></div>' +
-            '<div class="app-field"><span>العمر في المدينة</span><strong>' + (a.cityAge || '') + '</strong></div>' +
-            '<div class="app-field"><span>ساعات التواجد</span><strong>' + (a.hours || '') + '</strong></div>' +
-          '</div>' +
-          '<div class="app-field"><span>الخبرات</span><strong>' + (a.experience || '') + '</strong></div>' +
-          '<div class="app-field"><span>المهارات</span><strong>' + (a.skills || '') + '</strong></div>' +
-          notificationHtml +
-          '<div class="app-actions">' +
-            acceptBtn +
-            rejectBtn +
-            '<button class="btn-delete" onclick="deleteApp(\'' + a.id + '\')"><i class="fas fa-trash-alt"></i> حذف</button>' +
-          '</div>' +
-        '</div>';
-    }
-    container.innerHTML = html;
-  };
-
-  window.acceptApp = function(id) {
-    var apps = getApps();
-    for (var i = 0; i < apps.length; i++) {
-      if (apps[i].id === id) {
-        apps[i].status = 'accepted';
-        apps[i].statusChangedAt = new Date().toISOString();
-        apps[i].notification = 'تم قبول طلبك.';
-        saveApps(apps);
-        renderAdminList();
-        showToast('success', 'تم قبول الطلب');
-        return;
-      }
-    }
-  };
-
-  window.rejectApp = function(id) {
-    var apps = getApps();
-    for (var i = 0; i < apps.length; i++) {
-      if (apps[i].id === id) {
-        apps[i].status = 'rejected';
-        apps[i].statusChangedAt = new Date().toISOString();
-        apps[i].notification = 'تم رفض طلبك.';
-        saveApps(apps);
-        renderAdminList();
-        showToast('error', 'تم رفض الطلب');
-        return;
-      }
-    }
-  };
-
-  window.deleteApp = function(id) {
-    if (!confirm('هل أنت متأكد من حذف هذا الطلب؟')) return;
-    var apps = getApps();
-    var newApps = [];
-    for (var i = 0; i < apps.length; i++) {
-      if (apps[i].id !== id) {
-        newApps.push(apps[i]);
-      }
-    }
-    saveApps(newApps);
-    renderAdminList();
-    showToast('success', 'تم حذف الطلب');
-  };
-
-  // ===================== KEYBOARD =====================
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      closeFormModal();
-      closeAdminLogin();
-      closeAdminDashboard();
-      closeSidebar();
-    }
-  });
-
-  // ===================== SCROLL TO TOP =====================
-  window.scrollToTop = function() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return false;
-  };
+window.scrollToTop=function(){window.scrollTo({top:0,behavior:'smooth'});return false};
 
 })();
 </script>
